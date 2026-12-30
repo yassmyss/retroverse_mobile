@@ -1,0 +1,104 @@
+/* Mobile Edition only — separate project, with base arcade styles. */
+.mobile-edition { --touch-size: clamp(52px, 16vw, 72px); --safe-top: env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px); --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px); overscroll-behavior-y:contain; }
+.mobile-edition .mobile-topbar {display:flex;flex-direction:column;align-items:stretch;height:auto;gap:0;padding:var(--safe-top) max(10px,var(--safe-right)) 0 max(10px,var(--safe-left));}
+.mobile-brand {display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px;}
+.mobile-edition .wordmark {display:flex;font-size:23px;flex-shrink:0;gap:2px;letter-spacing:-3px;}
+.mobile-edition .wordmark span {margin-right:5px}
+.mobile-edition .wordmark strong {display:block;font-size:10px;letter-spacing:1px;line-height:1.2}
+.mobile-edition .wordmark strong .premium-word {display:block;margin:3px 0 0;font-size:9px;letter-spacing:2px;}
+.mobile-edition .top-right {gap:6px;flex-shrink:0;}
+.mobile-edition .top-right button {min-height:42px}
+.mobile-edition .topbar nav {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-height:48px;overflow:visible;}
+.mobile-edition .topbar nav button {font-size:clamp(10px,2.7vw,13px);padding:4px 1px;white-space:normal;}
+.mobile-edition .page {padding:14px max(12px,var(--safe-right)) calc(30px + var(--safe-bottom)) max(12px,var(--safe-left));}
+.mobile-edition .hero {height:300px;}
+.mobile-edition .hero-copy {padding:28px 18px;}
+.mobile-edition .hero h1 {font-size:clamp(38px,11vw,72px);margin:16px 0 8px;}
+.mobile-edition .hero .desc {max-width:290px;font-size:14px;}
+.mobile-edition .hero-actions {gap:8px;margin-top:16px}
+.mobile-edition .hero-actions button,.mobile-edition .filters button {min-height:44px}
+.mobile-edition #browse {background:#efd4a6;color:#241e28;}
+.mobile-edition .hero-foot {padding:10px;letter-spacing:0;font-size:9px;}
+.mobile-edition .stats {margin:14px 0 24px;}
+.mobile-edition .stats>div {padding:12px;}
+.mobile-edition .stats strong {font-size:19px;}
+.mobile-edition .game-card {min-width:0;}
+.mobile-edition .game-card:hover {transform:none;}
+.mobile-edition .game-body {padding:11px 9px;}
+.mobile-edition .game-body h3 {font-size:16px;}
+.mobile-edition .game-footer {gap:4px;letter-spacing:0;}
+.mobile-edition .art-tag {font-size:9px;left:4px;top:4px;letter-spacing:0;}
+.mobile-edition .record-panel {padding:14px;}
+.mobile-edition .page-lead {padding:16px 0;}
+.mobile-edition .page-lead h1 {font-size:35px;}
+.mobile-edition footer a {text-decoration:none;font-size:12px;}
+.mobile-edition .hall-bottom {flex-wrap:wrap;}
+.mobile-edition .hall-bottom button {min-height:48px;flex:1;}
+.mobile-edition .hall-controls {margin:12px 0;align-items:center;gap:10px;}
+.mobile-edition .hall-prompt {max-width:95%;white-space:normal;text-align:center;}
+.mobile-edition .mobile-turns {display:grid;gap:8px;}
+.mobile-edition .mobile-turns button {min-height:52px;font-weight:bold;}
+/* A sliding D-pad lets a single thumb reach diagonals and change direction
+   without releasing. Action buttons can be held by independent fingers. */
+.mobile-stick {display:grid;grid-template-columns:repeat(3,var(--touch-size));grid-template-rows:repeat(3,var(--touch-size));gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:none;position:relative;}
+.mobile-stick button {display:grid;place-content:center;justify-items:center;gap:1px;background:linear-gradient(145deg,#34405b,#20283e);color:#eaf1ff;border:1px solid #53627a;border-radius:12px;font-size:23px;line-height:1.1;min-width:0;min-height:0;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;padding:0;}
+.mobile-stick button small {font-size:9px;font-weight:700;color:#d9e3f3;}
+.mobile-stick .stick-center {background:#151c2d;border:1px solid #3c465d;border-radius:15px;grid-area:2/2;display:grid;place-items:center;pointer-events:none;color:#b8c2d2;font-size:18px;}
+.mobile-stick [data-direction="up"] {grid-area:1/2;}
+.mobile-stick [data-direction="left"] {grid-area:2/1;}
+.mobile-stick [data-direction="down"] {grid-area:3/2;}
+.mobile-stick [data-direction="right"] {grid-area:2/3;}
+.mobile-stick.horizontal {grid-template-rows:var(--touch-size);grid-template-columns:repeat(2, minmax(var(--touch-size),1fr));gap:8px;width:100%;max-width:220px;}
+.mobile-stick.horizontal [data-direction="left"],.mobile-stick.horizontal [data-direction="right"] {grid-area:auto;}
+.mobile-stick.horizontal .stick-center,.mobile-stick.horizontal [data-direction="up"],.mobile-stick.horizontal [data-direction="down"] {display:none;}
+.mobile-actions {display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:center;align-items:center;gap:8px;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none;}
+.mobile-actions button {display:grid;place-items:center;min-height:58px;min-width:65px;flex:1 1 65px;max-width:105px;border:1px solid #e8cdab;background:linear-gradient(155deg,#d9ba84,#907047);color:#151724;border-radius:18px;padding:8px 6px;font-size:clamp(11px,3vw,15px);font-weight:850;line-height:1.05;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
+.mobile-actions button:nth-child(2n) {background:linear-gradient(155deg,#446d74,#1e424d);color:#e2fff7;border-color:#94cfc4;}
+.mobile-stick button.held,.mobile-actions button.held,.mobile-turns button.held {background:#f4ddac;color:#172131;box-shadow:inset 0 0 0 2px #fff3da,0 0 14px #efd29a80;transform:scale(.97);}
+.mobile-edition.mobile-game .mobile-topbar {display:none;}
+.mobile-edition #play {max-width:850px;padding:calc(8px + var(--safe-top)) max(8px,var(--safe-right)) calc(12px + var(--safe-bottom)) max(8px,var(--safe-left));}
+.mobile-play-header {margin-bottom:8px;gap:8px;}
+.mobile-play-header h1 {font-size:clamp(17px,5vw,25px)!important;line-height:1.15;}
+.mobile-play-header .outline {min-height:44px;font-size:12px;padding:8px;}
+.mobile-play-header .kicker {letter-spacing:.5px;font-size:9px;margin-top:3px;}
+.mobile-cabinet {padding:6px;background:#151b2d;border-color:#55566a;box-shadow:0 12px 36px #0005;}
+.mobile-cabinet .cab-top {gap:8px;padding:3px 5px 6px;font-size:10px;min-height:30px;}
+.mobile-cabinet .cab-top button {font-size:20px;min-width:36px;min-height:32px;}
+.mobile-cabinet #screen-wrap {border-width:3px;width:100%;aspect-ratio:16/9;touch-action:none;}
+.mobile-cabinet #gameCanvas {image-rendering:auto;touch-action:none;}
+.mobile-cabinet .overlay {padding:8px;align-items:center;}
+.mobile-cabinet .overlay h2 {font-size:clamp(18px,5vw,30px);margin:3px;}
+.mobile-cabinet .overlay p {font-size:clamp(10px,2.8vw,13px);line-height:1.25;margin:5px 0 8px;}
+.mobile-cabinet .overlay .primary,.mobile-cabinet .overlay .outline {min-height:40px;padding:8px 12px;font-size:12px;margin:2px;}
+.mobile-game-controls {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px;min-height:180px;padding:15px 3px 5px;}
+.mobile-game-controls .mobile-stick {--touch-size:clamp(43px,13vw,66px);}
+.mobile-cabinet .cab-bottom {gap:7px;letter-spacing:0;font-size:10px;padding:8px 2px 3px;}
+.mobile-cabinet .cab-bottom #touch-hint {margin-right:auto;line-height:1.3;}
+.mobile-cabinet .cab-bottom button {min-height:42px;font-size:11px;white-space:nowrap;}
+.mobile-mission {margin:10px 0;border:1px solid #394057;border-radius:8px;padding:12px;background:#111526;}
+.mobile-mission summary {font-size:13px;color:#c2cadd;cursor:pointer;}
+.mobile-edition .control-info {margin:10px 0;gap:8px;}
+.mobile-rotate-hint {color:#b4bdce;font-size:12px;text-align:center;margin:10px 0;}
+.mobile-edition #toast {right:10px;bottom:calc(10px + var(--safe-bottom));max-width:calc(100vw - 20px);font-size:13px;}
+.mobile-edition #play:fullscreen {background:#090d1b;width:100%;height:100%;max-width:none;overflow:auto;}
+@media (min-width:620px) and (orientation:portrait){.mobile-game-controls{padding:18px 40px;}.mobile-game-controls .mobile-stick{--touch-size:72px;}.mobile-actions button{min-height:70px;max-width:135px}.mobile-edition .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:620px){
+ .mobile-edition.mobile-game {overflow:hidden;overscroll-behavior:none;}
+ .mobile-edition #play {height:100vh;height:100dvh;max-width:none;display:flex;flex-direction:column;padding:calc(4px + var(--safe-top)) max(5px,var(--safe-right)) calc(3px + var(--safe-bottom)) max(5px,var(--safe-left));}
+ .mobile-play-header {flex:none;margin-bottom:4px;}
+ .mobile-play-header h1 {font-size:17px!important;}
+ .mobile-play-header .kicker {display:none;}
+ .mobile-play-header .outline {min-height:36px;padding:5px 10px;}
+ .mobile-cabinet {flex:1;min-height:0;max-width:none;width:100%;margin:0;display:grid;grid-template-columns:clamp(100px,19vw,174px) minmax(0,1fr) clamp(90px,18vw,164px);grid-template-rows:auto minmax(0,1fr);column-gap:5px;align-items:center;padding:3px;}
+ .mobile-cabinet .cab-top {grid-column:1/-1;min-height:25px;padding:0 5px;}
+ .mobile-cabinet .cab-top button {min-height:28px;}
+ .mobile-cabinet #screen-wrap {grid-area:2/2;align-self:center;justify-self:center;width:min(100%,calc((100dvh - 85px - var(--safe-top) - var(--safe-bottom))*1.7778));}
+ .mobile-game-controls {display:contents;}
+ .mobile-game-controls .mobile-stick {grid-area:2/1;justify-self:center;--touch-size:clamp(31px,5.6vw,53px);width:auto;}
+ .mobile-game-controls .mobile-stick.horizontal {grid-template-columns:repeat(2,minmax(40px,1fr));width:100%;}
+ .mobile-game-controls .mobile-actions {grid-area:2/3;justify-content:center;gap:5px;}
+ .mobile-game-controls .mobile-actions button {min-width:44px;min-height:49px;flex:1 1 44px;max-width:82px;padding:5px 3px;font-size:11px;}
+ .mobile-cabinet .cab-bottom,.mobile-mission,.mobile-rotate-hint {display:none;}
+ .mobile-cabinet .overlay .primary,.mobile-cabinet .overlay .outline {min-height:34px;padding:5px 8px;font-size:11px;}
+}
+@media (max-width:350px){.mobile-edition .wordmark strong{font-size:9px}.mobile-edition .top-right{gap:2px}.mobile-edition .page{padding-left:8px;padding-right:8px}.mobile-game-controls .mobile-actions button{min-width:54px;font-size:11px}.mobile-stick button{font-size:18px}}

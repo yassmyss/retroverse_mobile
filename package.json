@@ -1,0 +1,19 @@
+{
+  "name": "retroverse-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous touch-first RETROVERSE PREMIUM edition — 20 original arcade machines",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node engine-test.cjs && node puzzle-test.cjs && node app-test.cjs && node server-test.cjs && node mobile-test.cjs",
+    "test:browser": "node mobile-browser-test.mjs",
+    "test:mobile-browser": "node mobile-browser-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "playwright": "^1.51.1"
+  }
+}
